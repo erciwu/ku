@@ -1418,6 +1418,7 @@ const ZHAOBIAO_NAME = '大连市招采平台导航';
 const SOUSUO_URL = 'https://erciwu.github.io/ku/sousuo.html';
 const SOUSUO_NAME = '橘子搜索';
 
+/* 注意：保留该列表用于识别本地站点，但迁移时不再删除这些站点 */
 const LOCAL_GOV_URLS = [
   'https://www.dl.gov.cn',
   'https://www.lnzwfw.gov.cn',
@@ -1440,7 +1441,7 @@ const NATIONAL_GOV_SITES = [
 const QUICK_BLOCK = ['sousuo.html','mydrivers.com','news.qq.com','zhihu.com'];
 
 const DEFAULT_FOLDERS = [
-  { key:'ai', name:'AI 搜索', icon:'fas fa-search', sites:[
+  { key:'ai', name:'人工智能（AI）', icon:'fas fa-search', sites:[
     {n:'DeepSeek', u:'https://chat.deepseek.com'},
     {n:'豆包', u:'https://www.doubao.com'},
     {n:'KIMI', u:'https://kimi.moonshot.cn'},
@@ -1485,14 +1486,18 @@ const DEFAULT_FOLDERS = [
     {n:'中国人民银行', u:'http://www.pbc.gov.cn'},
     {n:'财联社', u:'https://www.cls.cn'},
     {n:'华尔街见闻', u:'https://wallstreetcn.com'},
-    {n:'雪球', u:'https://www.xueqiu.com'}
+    {n:'雪球', u:'https://www.xueqiu.com'},
+    {n:'证监会', u:'https://www.csrc.gov.cn'}
   ]},
   { key:'tax', name:'财务税务', icon:'fas fa-file-invoice-dollar', sites:[
     {n:'增值税发票查验', u:'https://inv-veri.chinatax.gov.cn'},
     {n:'电子税务局', u:'https://etax.chinatax.gov.cn'},
     {n:'自然人电子税务局', u:'https://etax.chinatax.gov.cn'},
     {n:'12366纳税服务平台', u:'https://12366.chinatax.gov.cn'},
-    {n:'税屋网', u:'https://www.shui5.cn'}
+    {n:'税屋网', u:'https://www.shui5.cn'},
+    {n:'财政部会计准则委员会', u:'https://www.casc.org.cn'},
+    {n:'财务Excel学习', u:'https://www.excelhome.net'},
+    {n:'诺诺智能编码', u:'https://bmjc.jss.com.cn/Contents/smartCode/web/index.html#/index'}
   ]},
   { key:'law', name:'法律合规', icon:'fas fa-gavel', sites:[
     {n:'北大法宝', u:'https://www.pkulaw.com'},
@@ -1500,7 +1505,8 @@ const DEFAULT_FOLDERS = [
     {n:'中国裁判文书网', u:'https://wenshu.court.gov.cn'},
     {n:'法信', u:'https://www.faxin.cn'},
     {n:'全国12315平台', u:'https://www.12315.cn'},
-    {n:'法天使合同库', u:'https://www.fatianshi.cn'}
+    {n:'法天使合同库', u:'https://www.fatianshi.cn'},
+    {n:'全国标准信息公共服务平台', u:'https://dbba.sacinfo.org.cn'}
   ]},
   { key:'gov', name:'政务采购', icon:'fas fa-landmark', sites:[
     {n:'中国政府网', u:'https://www.gov.cn'},
@@ -1525,7 +1531,8 @@ const DEFAULT_FOLDERS = [
     {n:'中国大学MOOC', u:'https://www.icourse163.org'},
     {n:'得到', u:'https://www.dedao.cn'},
     {n:'Coursera', u:'https://www.coursera.org'},
-    {n:'极客时间', u:'https://time.geekbang.org'}
+    {n:'极客时间', u:'https://time.geekbang.org'},
+    {n:'地震灾害', u:'https://www.usgs.gov'}
   ]},
   { key:'life', name:'生活娱乐', icon:'fas fa-comments', sites:[
     {n:'小红书', u:'https://www.xiaohongshu.com/'},
@@ -1538,13 +1545,15 @@ const DEFAULT_FOLDERS = [
     {n:'汽车之家', u:'https://www.autohome.com.cn'},
     {n:'QQ音乐', u:'https://y.qq.com/'},
     {n:'酷我音乐', u:'https://www.kuwo.cn'},
-    {n:'抖音', u:'https://www.douyin.com/'},
+    {n:'抖音', u:'https://www.douyin.com'},
     {n:'B站', u:'https://www.bilibili.com/'},
     {n:'爱奇艺', u:'https://www.iqiyi.com/'},
     {n:'腾讯视频', u:'https://v.qq.com/'},
     {n:'央视直播', u:'https://tv.cctv.com/live/cctv1/'},
     {n:'咪咕视频', u:'https://www.miguvideo.com'},
-    {n:'鸟网论坛', u:'https://www.birdnet.cn/forum.php'}
+    {n:'鸟网论坛', u:'https://www.birdnet.cn/forum.php'},
+    {n:'实时卫星', u:'https://zoom.earth'},
+    {n:'实时船舶', u:'https://www.marinetraffic.com'}
   ]},
   { key:'techchannel', name:'科技频道', icon:'fas fa-microchip', sites:[
     {n:'36氪', u:'https://36kr.com'},
@@ -1570,15 +1579,15 @@ const DEFAULT_QUICK = [
   { n:'Md2word', u:'https://erciwu.github.io/ku/md2word.html' }
 ];
 
-const KEY = 'juzi-nav-v44';
-const OLD_KEYS = ['juzi-nav-v43','juzi-nav-v42','juzi-nav-v41','juzi-nav-v40','juzi-nav-v39'];
+const KEY = 'juzi-nav-v46';
+const OLD_KEYS = ['juzi-nav-v45','juzi-nav-v44','juzi-nav-v43','juzi-nav-v42','juzi-nav-v41','juzi-nav-v40','juzi-nav-v39'];
 const MODE_KEY = 'juzi-mode';
 const RECENT_KEY = 'juzi-recent';
 const OFFWORK_KEY = 'juzi-offwork';
 const QUICK_KEY = 'juzi-quick-v9';
 const OLD_QUICK_KEYS = ['juzi-quick-v8','juzi-quick-v7','juzi-quick-v6','juzi-quick-v5'];
 const DENSITY_KEY = 'juzi-density';
-const MAX_RECENT = 20, DOCK_SHOW = 12;
+const MAX_RECENT = 20, DOCK_SHOW = 10;
 const WORK_START_H = 8, WORK_START_M = 30;
 const OFFWORK_OPTIONS = [[17,0],[17,30],[18,0],[18,30],[19,0],[21,0]];
 let offWorkHour = 17, offWorkMin = 30;
@@ -1596,11 +1605,11 @@ function iconHTML(s){
   return `<div class="website-icon">${esc(first(s.n))}</div>`;
 }
 
+/* 只补全，不删除政务采购里的本地站点 */
 function migrateNational(d){
   if(!d || !Array.isArray(d.folders)) return d;
   const gov = d.folders.find(f => f.key === 'gov' || f.name === '政务采购');
   if(gov && Array.isArray(gov.sites)){
-    gov.sites = gov.sites.filter(s => LOCAL_GOV_URLS.indexOf(s.u) === -1);
     NATIONAL_GOV_SITES.forEach(ns => {
       if(!gov.sites.some(s => s.u === ns.u)) gov.sites.push({ n:ns.n, u:ns.u });
     });
@@ -1686,6 +1695,70 @@ function migrateV43(d){
   return d;
 }
 
+/* v44：新增站点、AI 分类改名、抖音地址统一；财务三个先不放 finance */
+function migrateV44(d){
+  if(!d || !Array.isArray(d.folders)) return d;
+  d.folders.forEach(f => {
+    if(!Array.isArray(f.sites)) return;
+    if(f.key === 'ai' || f.name === 'AI 搜索' || f.name === '人工智能（AI）'){
+      f.name = '人工智能（AI）';
+    }
+    if(f.key === 'finance' || f.name === '财经金融'){
+      const add = [
+        {n:'证监会', u:'https://www.csrc.gov.cn'}
+      ];
+      add.forEach(ns => { if(!f.sites.some(s => s.u === ns.u)) f.sites.push({ n:ns.n, u:ns.u }); });
+    }
+    if(f.key === 'law' || f.name === '法律合规'){
+      const add = [
+        {n:'全国标准信息公共服务平台', u:'https://dbba.sacinfo.org.cn'}
+      ];
+      add.forEach(ns => { if(!f.sites.some(s => s.u === ns.u)) f.sites.push({ n:ns.n, u:ns.u }); });
+    }
+    if(f.key === 'study' || f.name === '读书学习'){
+      const add = [
+        {n:'地震灾害', u:'https://www.usgs.gov'}
+      ];
+      add.forEach(ns => { if(!f.sites.some(s => s.u === ns.u)) f.sites.push({ n:ns.n, u:ns.u }); });
+    }
+    if(f.key === 'life' || f.name === '生活娱乐'){
+      f.sites.forEach(s => { if(s.n === '抖音') s.u = 'https://www.douyin.com'; });
+      const add = [
+        {n:'实时卫星', u:'https://zoom.earth'},
+        {n:'实时船舶', u:'https://www.marinetraffic.com'}
+      ];
+      add.forEach(ns => { if(!f.sites.some(s => s.u === ns.u)) f.sites.push({ n:ns.n, u:ns.u }); });
+    }
+  });
+  return d;
+}
+
+/* v45/v46：把三个财务网站从财经金融移到财务税务 */
+function migrateV45(d){
+  if(!d || !Array.isArray(d.folders)) return d;
+  const moveDefs = [
+    { n:'财政部会计准则委员会', u:'https://www.casc.org.cn' },
+    { n:'财务Excel学习', u:'https://www.excelhome.net' },
+    { n:'诺诺智能编码', u:'https://bmjc.jss.com.cn/Contents/smartCode/web/index.html#/index' }
+  ];
+  const moveUrls = moveDefs.map(x => x.u);
+
+  const finance = d.folders.find(f => f.key === 'finance' || f.name === '财经金融');
+  const tax = d.folders.find(f => f.key === 'tax' || f.name === '财务税务');
+
+  if(finance && Array.isArray(finance.sites)){
+    finance.sites = finance.sites.filter(s => !moveUrls.includes(s.u));
+  }
+  if(tax && Array.isArray(tax.sites)){
+    moveDefs.forEach(def => {
+      if(!tax.sites.some(s => s.u === def.u)){
+        tax.sites.push({ n:def.n, u:def.u });
+      }
+    });
+  }
+  return d;
+}
+
 function buildDefault(){
   return { theme:'blue', folders: DEFAULT_FOLDERS.map(f => ({ id:uid(), key:f.key, name:f.name, icon:f.icon, sites:f.sites.map(s => ({ n:s.n, u:s.u })) })) };
 }
@@ -1714,6 +1787,8 @@ function load(){
         migrateNational(d);
         migrateV39(d);
         migrateV43(d);
+        migrateV44(d);
+        migrateV45(d);
         try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){}
         return d;
       }
@@ -2382,6 +2457,8 @@ fileInput.addEventListener('change', e => {
       migrateNational(state);
       migrateV39(state);
       migrateV43(state);
+      migrateV44(state);
+      migrateV45(state);
       applyTheme(state.theme); save(); currentFilter = 'all';
       renderSidebar(); renderSections(); renderDock();
       alert('导入成功！');
